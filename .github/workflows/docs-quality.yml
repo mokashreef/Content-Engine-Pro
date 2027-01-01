@@ -49,6 +49,9 @@ jobs:
             "roadmap.md"
             "support.md"
             "development-notes.md"
+            "COMMERCIAL-POSITIONING.md"
+            "LICENSING-API-CONTRACT.md"
+            "PRIVACY-AND-DATA-HANDLING.md"
           )
           for doc in "${required_docs[@]}"; do
             if [ ! -f "docs/$doc" ]; then
@@ -56,4 +59,7 @@ jobs:
               exit 1
             fi
           done
-          echo "All 17 docs/ suite files present and accounted for."
+          echo "All 20 docs/ suite files present and accounted for."
+
+      - name: Verify Relative Documentation Links
+        run: python3 -m unittest discover -s tests -v
